@@ -1,0 +1,7 @@
+exit 2
+stdout ~ "decision":"block"
+stdout ~ PRIVATE_KEY
+seclog ~ "event":"policy_block"
+seclog ~ "rule":"PRIVATE_KEY"
+telemetry ~ pc.ai.policy_block
+seclog !~ SECRETCTX
