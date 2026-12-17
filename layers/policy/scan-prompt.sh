@@ -47,7 +47,7 @@ for pfile in "$ROOT"/layers/policy/patterns.d/*.txt; do
       in_allowlist "$match" && continue
       if [ "$name" = "CREDIT_CARD" ]; then luhn_valid "$match" || continue; fi
       printf '%s|%s|%s\n' "$name" "$sev" "$match"
-    done < <(printf '%s' "$PROMPT" | grep -oiE "$re" 2>/dev/null)
+    done < <(printf '%s' "$PROMPT" | grep -oiE -e "$re" 2>/dev/null)
   done < "$pfile"
 done
 exit 0
